@@ -1,0 +1,45 @@
+# ===== macOS =====
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# ===== エディタ / IDE =====
+# JetBrains (WebStorm 等)
+.idea/
+*.iml
+*.iws
+# VS Code
+.vscode/
+*.code-workspace
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# ===== Node / パッケージ (将来用) =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-debug.log*
+
+# ===== ログ / 一時ファイル =====
+*.log
+tmp/
+.tmp/
+*.tmp
+
+# ===== ビルド成果物 (将来用) =====
+dist/
+build/
+.cache/
+
+# ===== 環境変数 / 秘密情報 =====
+.env
+.env.*
+*.pem
