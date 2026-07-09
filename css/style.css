@@ -65,6 +65,18 @@ body{
 .modal-inner li:before{content:"▸";position:absolute;left:0;color:var(--aws-orange);}
 .modal-inner b{color:#fff;}
 
+/* CDP一覧テーブル */
+.cdp-note{font-size:12px;color:#9fb0c0;line-height:1.7;margin:8px 0 12px;padding:10px 12px;background:var(--aws-navy);border-radius:8px;}
+.cdp-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px;}
+.cdp-table th,.cdp-table td{text-align:left;padding:7px 10px;border-bottom:1px solid #3a4a5e;}
+.cdp-table th{color:var(--aws-orange);font-size:12px;}
+.cdp-table td:first-child{color:#fff;font-weight:600;white-space:nowrap;}
+.cdp-table td:last-child{color:#b9c4d0;font-size:12px;}
+.cdp-table tbody tr:hover{background:rgba(255,153,0,.08);}
+.rulebook-link{font-size:13px;color:#d5dde5;line-height:1.9;margin-bottom:16px;}
+.rulebook-link a{color:var(--aws-orange);text-decoration:none;font-weight:700;}
+.rulebook-link a:hover{text-decoration:underline;}
+
 /* ---------- ゲーム画面 ---------- */
 #game-screen{display:flex;min-height:100vh;gap:14px;padding:14px;}
 .left-panel{

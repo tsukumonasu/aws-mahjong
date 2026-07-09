@@ -47,6 +47,33 @@
       <li>リファレンスWebアーキテクチャ（Route53+CloudFront+ELB+EC2+RDS）</li>
       <li>スシロー（索子のみで構成）</li>
     </ul>
+    <h3>CDP一覧（成立するごとに +1飜）</h3>
+    <p class="cdp-note">CDPを構成する牌は<b>刻子・カン・対子（雀頭）</b>として揃えた牌のみ有効です（順子のバラ牌は不可）。同じ牌を再利用して複数のCDPは作れません。</p>
+    <table class="cdp-table">
+      <thead><tr><th>CDP名</th><th>必要なAWSサービス（牌）</th></tr></thead>
+      <tbody>
+        <tr><td>Snapshot</td><td>S3 + Snapshot</td></tr>
+        <tr><td>Stampパターン</td><td>AMI + EC2</td></tr>
+        <tr><td>Web Storage</td><td>S3 + EC2</td></tr>
+        <tr><td>Cache Distribution</td><td>CloudFront + S3-CF</td></tr>
+        <tr><td>Direct Hosting</td><td>Route53 + CloudFront + S3</td></tr>
+        <tr><td>Job Observer</td><td>SNS + AutoScaling + EC2</td></tr>
+        <tr><td>State Sharing</td><td>DynamoDB + ElastiCache</td></tr>
+        <tr><td>Inmemory DB Cache</td><td>ElastiCache + RDS</td></tr>
+        <tr><td>Scheduled Autoscaling</td><td>AutoScaling + Lambda</td></tr>
+        <tr><td>Storage Index</td><td>DynamoDB + S3</td></tr>
+        <tr><td>Multi Load Balancer</td><td>ELB × 2</td></tr>
+        <tr><td>BIパターン</td><td>Kinesis + Redshift + QuickSight</td></tr>
+        <tr><td>ディープラーニング</td><td>Redshift + MachineLearning</td></tr>
+        <tr><td>サーバーレスAPI</td><td>Lambda + S3</td></tr>
+        <tr><td>マルチリージョン</td><td>Route53 + EC2</td></tr>
+      </tbody>
+    </table>
+    <h3>ルールブック</h3>
+    <p class="rulebook-link">
+      本ゲームは JAWS-UG「AWS麻雀」ルールに基づいています。<br>
+      📖 <a href="https://jawsdays2017.jaws-ug.jp/wp-content/uploads/2017/01/aws_mahjong_yaku.pdf" target="_blank" rel="noopener">AWS麻雀 公式ルールブック（PDF）</a>
+    </p>
     <button id="closeRule" class="action-btn">閉じる</button>
   </div>
 </div>
