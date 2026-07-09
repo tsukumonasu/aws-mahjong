@@ -415,6 +415,7 @@ class Game {
       isChiho: false,
       dora,
       cdp: aws.cdp || 0,
+      cdpNames: aws.cdpNames || [],
       awsYakuman: aws.yakuman || [],
       awsYaku: aws.yaku || [],
     };

@@ -60,6 +60,37 @@ function idsToLabelMultiset(tiles) {
   return m;
 }
 
+/* 厳密CDP用: 「確保した」サービス牌のラベル枚数を返す。
+ * 確保 = 刻子・カン・対子(雀頭) / ポン・カン副露 の構成牌。
+ * 順子(手内の順子・チー副露)の牌は CDP に使えない(除外)。
+ * これにより「順子のバラ牌で偶然CDP成立」を防ぐ。 */
+function securedTileLabels(concealed, melds) {
+  const labels = {};
+  const add = (id, n) => { const l = tileLabel(id); if (l) labels[l] = (labels[l] || 0) + n; };
+
+  // 副露: ポン(3)・明カン/暗カン(4)は確保。チー(順子)は除外。
+  for (const m of melds) {
+    if (m.type === 'pon' || m.type === 'minkan' || m.type === 'ankan') {
+      add(m.tiles[0], m.tiles.length);
+    }
+  }
+
+  // 手牌(門前)の和了分解から、刻子と雀頭のみ確保として集計
+  const win = checkWin(concealed, melds);
+  if (win.special === 'chiitoitsu') {
+    const counts = toCounts(concealed);
+    for (let i = 0; i < 34; i++) if (counts[i] === 2) add(indexToId(i), 2);
+  } else if (win.forms && win.forms.length) {
+    const form = win.forms[0];
+    for (const set of form.sets) {
+      if (set.type === 'kotsu') add(indexToId(set.tiles[0]), 3);
+      // 順子(shuntsu)は CDP 構成に使わない
+    }
+    add(indexToId(form.pair), 2); // 雀頭(対子)
+  }
+  return labels;
+}
+
 /* メイン: 手牌+副露から AWS 特殊役/CDP を検出
  * 返り値: { cdp:int, cdpNames:[...], yakuman:[...], yaku:[{name,han}] } */
 function detectAwsYaku(concealed, melds) {
@@ -79,8 +110,8 @@ function detectAwsYaku(concealed, melds) {
 
   if (result.yakuman.length > 0) return result; // 役満成立時はCDP計算不要
 
-  // ---- CDP (使用済み牌を消費して重複不可) ----
-  const remaining = { ...labelCount };
+  // ---- CDP (厳密判定: 刻子/カン/対子で確保したサービスのみ構成に使える。順子牌は不可) ----
+  const remaining = securedTileLabels(concealed, melds);
   for (const cdp of CDP_PATTERNS) {
     // need の各サービスが remaining にあるか(同名複数=枚数分必要)
     const needCount = {};

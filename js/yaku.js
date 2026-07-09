@@ -203,7 +203,14 @@ function judgeYaku(ctx) {
   let totalHan = yaku.reduce((a, y) => a + y.han, 0) + doraHan + cdpHan;
 
   if (doraHan > 0) yaku.push({ name: `ドラ${doraHan}`, han: doraHan, isDora: true });
-  if (cdpHan > 0) yaku.push({ name: `CDP×${cdpHan}`, han: cdpHan, isCdp: true });
+  if (cdpHan > 0) {
+    const cdpNames = ctx.cdpNames && ctx.cdpNames.length ? ctx.cdpNames : null;
+    if (cdpNames) {
+      for (const nm of cdpNames) yaku.push({ name: `CDP: ${nm}`, han: 1, isCdp: true });
+    } else {
+      yaku.push({ name: `CDP×${cdpHan}`, han: cdpHan, isCdp: true });
+    }
+  }
 
   // 役なし判定: PDF「CDPがない場合は点数は0点」→ 役(ドラ・CDP除く)が無ければ和了だが0点
   const noYaku = !hasRealYaku;
