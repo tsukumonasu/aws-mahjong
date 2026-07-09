@@ -150,6 +150,10 @@ body{
 .tile.clickable:hover{transform:translateY(-8px);border-bottom-color:var(--aws-orange);}
 .tile.selected{transform:translateY(-12px);box-shadow:0 0 0 2px var(--aws-orange),0 6px 12px rgba(0,0,0,.4);}
 .tile.drawn{margin-left:16px;}
+/* リーチ宣言モード: 切れる牌を強調 / 切れない牌を暗く */
+.tile.riichi-selectable{box-shadow:0 0 0 2px #e74c3c,0 0 12px rgba(231,76,60,.7);animation:riichiPulse 1s ease-in-out infinite;}
+@keyframes riichiPulse{0%,100%{transform:translateY(-4px);}50%{transform:translateY(-10px);}}
+.tile.riichi-disabled{opacity:.35;pointer-events:none;filter:grayscale(.6);}
 
 /* ---------- 手牌エリア ---------- */
 .hand{

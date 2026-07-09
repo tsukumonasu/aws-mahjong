@@ -60,7 +60,7 @@ class UI {
       </div>`;
     }).join('');
     this.el.info.innerHTML = `
-      <div class="round-info">東風戦 ${g.gameCount + 1}/${g.maxGames}局　残り山:${g.wall.length}枚</div>
+      <div class="round-info">東風戦 ${g.gameCount + 1}/${g.maxGames}局　残り山:${g.wall.length}枚${g.kyotaku > 0 ? ' ・供託' + (g.kyotaku/1000) + '本' : ''}</div>
       ${rows}`;
   }
 
@@ -126,10 +126,15 @@ class UI {
     }
     const handWrap = document.createElement('div');
     handWrap.className = 'my-hand-tiles';
+    const inRiichiMode = this.riichiMode && this.riichiTiles;
     const sorted = sortHand(me.hand);
     for (const t of sorted) {
       const te = this.tileEl(t);
       te.classList.add('clickable');
+      if (inRiichiMode) {
+        if (this.riichiTiles.includes(t)) te.classList.add('riichi-selectable');
+        else te.classList.add('riichi-disabled');
+      }
       te.onclick = () => this.onTileClick(t, te);
       handWrap.appendChild(te);
     }
@@ -137,6 +142,10 @@ class UI {
     if (me.drawnTile) {
       const te = this.tileEl(me.drawnTile);
       te.classList.add('clickable', 'drawn');
+      if (inRiichiMode) {
+        if (this.riichiTiles.includes(me.drawnTile)) te.classList.add('riichi-selectable');
+        else te.classList.add('riichi-disabled');
+      }
       te.onclick = () => this.onTileClick(me.drawnTile, te);
       handWrap.appendChild(te);
     }
@@ -145,7 +154,20 @@ class UI {
 
   onTileClick(tile, elem) {
     if (this.game.phase !== 'human-turn') return;
-    // 選択 -> 再クリックで打牌
+
+    // リーチ宣言モード: テンパイを保てる牌のみ切れる。切ると同時にリーチ成立
+    if (this.riichiMode) {
+      if (!this.riichiTiles.includes(tile)) return; // 不可牌は無視
+      this.game.humanRiichi();      // リーチ宣言(点棒・フラグ処理)
+      this.riichiMode = false;
+      this.riichiTiles = null;
+      this.selectedTile = null;
+      this.clearActions();
+      this.game.humanDiscard(tile); // 宣言牌を打牌
+      return;
+    }
+
+    // 通常: 選択 -> 再クリックで打牌
     if (this.selectedTile === tile && this._lastElem === elem) {
       this.game.humanDiscard(tile);
       this.selectedTile = null;
@@ -171,10 +193,24 @@ class UI {
         this.game.declareWin(0, me.drawnTile, true, res);
       }));
     }
-    // リーチ
-    if (me.isMenzen && !me.riichi && me.score >= 1000 && isTenpai(me.hand, me.melds)) {
+    // リーチ (14枚から1枚切ってテンパイになる打牌があれば宣言可能)
+    if (this.game.canDeclareRiichi(me)) {
       btns.push(this.actionBtn('リーチ', 'riichi-btn', () => {
-        if (this.game.humanRiichi()) { this.render(); this.onHumanTurn(); }
+        // 宣言モードに入る。テンパイを保てる牌だけ選択可能にする
+        this.riichiMode = true;
+        this.riichiTiles = this.game.riichiDiscardTiles(me);
+        this.render();
+        this.clearActions();
+        const hint = document.createElement('span');
+        hint.className = 'turn-hint';
+        hint.textContent = 'リーチ宣言牌を選んでください(光っている牌のみ)';
+        this.el.actions.appendChild(hint);
+        // 宣言取り消しボタン
+        this.el.actions.appendChild(this.actionBtn('キャンセル', 'skip-btn', () => {
+          this.riichiMode = false;
+          this.riichiTiles = null;
+          this.onHumanTurn();
+        }));
       }));
     }
     // 暗槓

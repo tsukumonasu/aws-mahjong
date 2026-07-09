@@ -42,6 +42,7 @@ class Game {
     this.phase = 'idle';
     this.lastDiscard = null;   // {tile, from}
     this.pendingCalls = null;
+    this.kyotaku = 0;          // 供託リーチ棒(1000点/本)。和了者が総取り、流局で持ち越し
     this.log = [];
   }
 
@@ -330,8 +331,41 @@ class Game {
         }
       }
     }
+    // リーチ済みなら手変えしない(ツモ切り)
+    if (p.riichi) {
+      return this.discardTile(p, p.drawnTile);
+    }
+    // 門前でリーチ可能(ツモ牌込みでテンパイになる打牌がある)なら宣言
+    if (this.canDeclareRiichi(p)) {
+      const okTiles = this.riichiDiscardTiles(p);
+      // 宣言牌: テンパイを保てる牌のうち不要牌を選ぶ(簡易: 最後の候補)
+      const discard = this.cpuChooseRiichiDiscard(p, okTiles);
+      p.riichi = true;
+      if (this.firstGoAround) p.doubleRiichi = true;
+      p.ippatsu = true;
+      p.score -= 1000;
+      this.kyotaku += 1000;
+      this.addLog(`${this.pname(this.current)} リーチ!`);
+      if (this.ui) this.ui.render();
+      return this.discardTile(p, discard);
+    }
     // カン(暗槓)可能なら簡易スキップ
     this.cpuDiscardOnly();
+  }
+
+  // CPUのリーチ宣言牌選択: テンパイ維持牌の中から最も不要な牌を選ぶ
+  cpuChooseRiichiDiscard(p, okTiles) {
+    let best = okTiles[0], bestScore = -Infinity;
+    const full = p.fullHand();
+    for (const t of okTiles) {
+      let score = 0;
+      if (isHonor(t) && full.filter(x => x === t).length === 1 && !isJawsTile(t)) score += 5;
+      if (isTerminal(t)) score += 1;
+      if (isJawsTile(t)) score -= 3;
+      score += Math.random() * 0.5;
+      if (score > bestScore) { bestScore = score; best = t; }
+    }
+    return best;
   }
 
   cpuDiscardOnly() {
@@ -433,6 +467,13 @@ class Game {
     const payments = this.applyScore(playerIdx, isTsumo, score);
     this.rinshanFlag = false;
 
+    // 供託リーチ棒を和了者が総取り
+    if (this.kyotaku > 0 && score.total > 0) {
+      p.score += this.kyotaku;
+      this.addLog(`供託 ${this.kyotaku}点 を ${this.pname(playerIdx)} が回収`);
+      this.kyotaku = 0;
+    }
+
     this.addLog(`🎉 ${this.pname(playerIdx)} ${isTsumo ? 'ツモ' : 'ロン'}和了! ${res.han}飜 ${score.total}点`);
     if (this.ui) this.ui.onWin(playerIdx, tile, isTsumo, res, payments);
   }
@@ -510,14 +551,33 @@ class Game {
     if (ind) { this.doraIndicators.push(ind); }
   }
 
-  // 人間リーチ宣言
+  // リーチ可能か: 14枚(手牌+ツモ)から1枚切ってテンパイになる打牌が存在するか
+  canDeclareRiichi(p) {
+    if (!p.isMenzen || p.riichi || p.score < 1000) return false;
+    return this.riichiDiscardTiles(p).length > 0;
+  }
+
+  // リーチ宣言時に「切れる牌」= 切った後にテンパイが保たれる牌の一覧
+  riichiDiscardTiles(p) {
+    const full = p.fullHand();
+    const okTiles = [];
+    for (const t of new Set(full)) {
+      const rest = full.slice();
+      rest.splice(rest.indexOf(t), 1);
+      if (isTenpai(rest, p.melds)) okTiles.push(t);
+    }
+    return okTiles;
+  }
+
+  // 人間リーチ宣言(宣言のみ。実際の打牌は discardTile 側で確定)
   humanRiichi() {
     const p = this.players[0];
-    if (p.isMenzen && p.score >= 1000 && isTenpai(p.hand, p.melds)) {
+    if (this.canDeclareRiichi(p)) {
       p.riichi = true;
       if (this.firstGoAround) p.doubleRiichi = true;
       p.ippatsu = true;
       p.score -= 1000;
+      this.kyotaku += 1000;
       this.addLog('あなた リーチ!');
       return true;
     }
