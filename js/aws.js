@@ -1,52 +1,56 @@
 /* =====================================================================
- * aws.js — AWS麻雀 特殊役 & CDP 判定
+ * aws.js — AWS麻雀 特殊役 & CDP 判定 (ルールブック準拠・牌ベース)
  *
- * PDF より:
- *  - CDP がある毎に 1飜増える。※同じ牌を再利用して CDP は作れない。
- *  - CDP 例: Snapshot / Stamp / Web Storage / Cache Distribution /
- *            Direct Hosting / Job Observer ...(多数)
- *  - AWS役満: リファレンスWebアーキテクチャ, スシロー
- *  - 特殊役: Kinesushi / Docomo / セキュリティカン / AWSロボ
+ * ルールブックの牌割り当て(tiles.js AWS_LABELS)に基づき、各CDPを
+ * 「必要なサービス(牌ラベル)の集合」として定義する。
+ * CDPを構成できるのは securedTileLabels() が返す「確保牌」
+ * (刻子・カン・対子/雀頭・ポン/カン副露) のみ。順子のバラ牌は不可。
+ * 「同じ牌を再利用してCDPは作れない」ため、成立ごとに消費する。
  *
- * ここでは牌 id と AWSラベル(tiles.js の AWS_LABELS)を使い、
- * 代表的な CDP パターンを「特定サービス牌の組合せ」として検出する。
- * ゲーム性重視の簡易実装。
+ * 牌割り当て(ルールブック):
+ *  萬子: 1EC2 2EC2 3ECS 4Beanstalk 5ELB 6AMI 7AutoScaling 8Lambda 9Kinesis
+ *  筒子: 1DynamoDB 2EBS 3Snapshot 4S3 5ElastiCache 6RDS 7IoT 8MobileHub 9Redshift
+ *  索子: 1CloudFront 2CloudWatch 3ENI 4EMR 5MachineLearning 6CloudFront 7QuickSight 8Route53 9WAF
+ *  三元牌: 白IAM 發SNS 中API-GW
  * ===================================================================== */
 
-// サービス名 -> 牌id 逆引き
-function labelToId(label) {
-  for (const [id, l] of Object.entries(AWS_LABELS)) {
-    if (l === label) return id;
-  }
-  return null;
-}
-
-/* CDP 定義: 必要サービス(牌ラベル)の集合。
- * 手牌+副露に該当牌が存在すれば成立(簡易: 各サービス1枚以上)。 */
+/* CDP 定義(ルールブック準拠)。need は必要サービス(牌ラベル)の多重集合。
+ * 同名を複数要求する場合は枚数分の確保牌が必要。 */
 const CDP_PATTERNS = [
-  { name: 'Snapshot',            need: ['S3', 'Snapshot'] },
-  { name: 'Stampパターン',        need: ['AMI', 'EC2'] },
-  { name: 'Web Storage',         need: ['S3', 'EC2'] },
-  { name: 'Cache Distribution',  need: ['CloudFront', 'S3-CF'] },
-  { name: 'Direct Hosting',      need: ['Route53', 'CloudFront', 'S3'] },
-  { name: 'Job Observer',        need: ['SNS', 'AutoScaling', 'EC2'] },
-  { name: 'State Sharing',       need: ['DynamoDB', 'ElastiCache'] },
-  { name: 'Inmemory DB Cache',   need: ['ElastiCache', 'RDS'] },
-  { name: 'Scheduled Autoscaling', need: ['AutoScaling', 'Lambda'] },
-  { name: 'Storage Index',       need: ['DynamoDB', 'S3'] },
-  { name: 'Multi Load Balancer', need: ['ELB', 'ELB'] },
-  { name: 'BIパターン',           need: ['Kinesis', 'Redshift', 'QuickSight'] },
-  { name: 'ディープラーニング',    need: ['Redshift', 'MachineLearning'] },
-  { name: 'サーバーレスAPI',       need: ['Lambda', 'S3'] },
-  { name: 'マルチリージョン',      need: ['Route53', 'EC2'] },
+  // --- 基本CDP ---
+  { name: 'Snapshot',              need: ['EC2', 'EBS', 'Snapshot'] },
+  { name: 'Stampパターン',          need: ['AMI', 'EC2'] },
+  { name: 'Web Storage',           need: ['Route53', 'CloudFront', 'S3', 'EC2'] },
+  { name: 'Cache Distribution',    need: ['WAF', 'EC2', 'S3', 'CloudFront'] },
+  { name: 'Direct Hosting',        need: ['Route53', 'WAF', 'S3', 'CloudFront'] },
+  { name: 'Job Observer',          need: ['EC2', 'AutoScaling', 'SNS'] },
+  { name: 'Back Net',              need: ['ENI', 'EC2'] },
+  { name: 'State Sharing',         need: ['ELB', 'EC2', 'DynamoDB', 'ElastiCache'] },
+  { name: 'Inmemory DB Cache',     need: ['EC2', 'ElastiCache', 'RDS'] },
+  { name: 'Scheduled Autoscaling', need: ['AutoScaling', 'AMI', 'EC2'] },
+  { name: 'Storage Index',         need: ['EC2', 'S3', 'CloudFront', 'DynamoDB'] },
+  { name: 'Multi Load Balancer',   need: ['ELB', 'ELB', 'EC2'] },
+  // --- 追加CDP ---
+  { name: 'サムライIoT辻',          need: ['Kinesis', 'Lambda', 'DynamoDB'] },
+  { name: 'IoTスターターパック',     need: ['IoT', 'DynamoDB', 'QuickSight'] },
+  { name: 'マルチリージョン',        need: ['Route53'] },
+  { name: 'クラウド移行鉄板',        need: ['CloudFront', 'EC2', 'RDS'] },
+  { name: 'ブルーグリーンデプロイ',   need: ['Route53', 'Beanstalk', 'RDS'] },
+  { name: 'ブルーグリーンECS',       need: ['Route53', 'ECS', 'RDS'] },
+  { name: 'BIパターン',             need: ['Kinesis', 'Redshift', 'QuickSight'] },
+  { name: 'ディープラーニング',       need: ['MachineLearning', 'Redshift', 'QuickSight'] },
+  { name: 'ガチ分析',               need: ['EMR', 'Redshift', 'MachineLearning'] },
+  { name: 'クラウドネイティブ',       need: ['S3', 'CloudFront', 'Lambda', 'DynamoDB'] },
+  { name: 'スケジュールバックアップ', need: ['Lambda', 'EC2', 'RDS', 'Snapshot'] },
+  { name: 'BIパターン(監視)',        need: ['CloudWatch', 'Lambda'] },
+  { name: 'サーバーレスAPI',         need: ['API-GW', 'Lambda'] },
 ];
 
 /* AWS役満: リファレンスWebアーキテクチャ
- *  Route53 + CloudFront + ELB + EC2 + RDS を全て含む */
+ *  Route53 + CloudFront + ELB + EC2 + RDS を全て含む(牌ラベル基準) */
 const REF_WEB_ARCH = ['Route53', 'CloudFront', 'ELB', 'EC2', 'RDS'];
 
-// スシロー(役満): 回転寿司=索子の一気通貫的なネタ... 簡易に索子九種+特定
-// ここでは "索子のみで構成" を スシロー役満条件とする(ゲーム簡易ルール)
+// スシロー(役満): 索子のみで構成(ゲーム簡易ルール)
 function isSushiro(allTiles) {
   return allTiles.length >= 14 && allTiles.every(t => t[0] === 's');
 }
@@ -60,10 +64,9 @@ function idsToLabelMultiset(tiles) {
   return m;
 }
 
-/* 厳密CDP用: 「確保した」サービス牌のラベル枚数を返す。
+/* CDP用: 「確保した」サービス牌のラベル枚数を返す。
  * 確保 = 刻子・カン・対子(雀頭) / ポン・カン副露 の構成牌。
- * 順子(手内の順子・チー副露)の牌は CDP に使えない(除外)。
- * これにより「順子のバラ牌で偶然CDP成立」を防ぐ。 */
+ * 順子(手内の順子・チー副露)の牌は CDP に使えない(除外)。 */
 function securedTileLabels(concealed, melds) {
   const labels = {};
   const add = (id, n) => { const l = tileLabel(id); if (l) labels[l] = (labels[l] || 0) + n; };
@@ -99,21 +102,17 @@ function detectAwsYaku(concealed, melds) {
   const result = { cdp: 0, cdpNames: [], yakuman: [], yaku: [] };
 
   // ---- AWS役満 ----
-  // リファレンスWebアーキテクチャ
   if (REF_WEB_ARCH.every(l => (labelCount[l] || 0) >= 1)) {
     result.yakuman.push('リファレンスWebアーキテクチャ');
   }
-  // スシロー
   if (isSushiro(allTiles)) {
     result.yakuman.push('スシロー');
   }
-
   if (result.yakuman.length > 0) return result; // 役満成立時はCDP計算不要
 
-  // ---- CDP (厳密判定: 刻子/カン/対子で確保したサービスのみ構成に使える。順子牌は不可) ----
+  // ---- CDP (確保牌のみで構成。成立ごとに消費して再利用不可) ----
   const remaining = securedTileLabels(concealed, melds);
   for (const cdp of CDP_PATTERNS) {
-    // need の各サービスが remaining にあるか(同名複数=枚数分必要)
     const needCount = {};
     for (const n of cdp.need) needCount[n] = (needCount[n] || 0) + 1;
     let ok = true;
@@ -121,20 +120,38 @@ function detectAwsYaku(concealed, melds) {
       if ((remaining[n] || 0) < c) { ok = false; break; }
     }
     if (ok) {
-      // 消費
       for (const [n, c] of Object.entries(needCount)) remaining[n] -= c;
       result.cdp++;
       result.cdpNames.push(cdp.name);
     }
   }
 
-  // ---- 特殊役 (カン系は melds を参照) ----
-  // Kinesushi / Docomo / セキュリティカン: 暗カン2飜/明カン1飜(簡易: カンがあれば1つ付与)
+  // ---- 特殊役 (ルールブック準拠) ----
+  // Kinesushi   = 9萬(Kinesis)のカン : 暗カン2飜 / 明カン1飜
+  // Docomo      = 9筒(Redshift)のカン: 暗カン2飜 / 明カン1飜
+  // セキュリティカン = 三元牌(白/發/中)のカン : 暗カン2飜 / 明カン1飜
   for (const m of melds) {
-    if (m.type === 'ankan') {
-      result.yaku.push({ name: '暗槓ボーナス', han: 2 });
-    } else if (m.type === 'minkan') {
-      result.yaku.push({ name: '明槓ボーナス', han: 1 });
+    if (m.type !== 'ankan' && m.type !== 'minkan') continue;
+    const t = m.tiles[0];
+    const han = (m.type === 'ankan') ? 2 : 1;
+    if (t === 'm9') {
+      result.yaku.push({ name: 'Kinesushi', han });
+    } else if (t === 'p9') {
+      result.yaku.push({ name: 'Docomo', han });
+    } else if (isDragon(t)) {
+      result.yaku.push({ name: 'セキュリティカン', han });
+    }
+    // それ以外のカンは特殊役なし(通常の面子扱い)
+  }
+
+  // AWSロボ = 面前のみ2飜。API Gateway(中/z7) + Route53(8索) + S3(4筒) + DynamoDB(1筒) を
+  //           確保牌として全て含む(サーバーレス+ストレージ構成のロボ)。
+  const menzen = melds.every(m => m.type === 'ankan');
+  if (menzen) {
+    const secured = securedTileLabels(concealed, melds);
+    const roboNeed = ['API-GW', 'Route53', 'S3', 'DynamoDB'];
+    if (roboNeed.every(l => (secured[l] || 0) >= 1)) {
+      result.yaku.push({ name: 'AWSロボ', han: 2 });
     }
   }
 

@@ -54,7 +54,7 @@ python3 -m http.server 8000
 | 萬子（マンズ） | Compute系 | EC2, Lambda, ECS, Kinesis… |
 | 筒子（ピンズ） | Storage/DB系 | S3, RDS, DynamoDB, ElastiCache… |
 | 索子（ソーズ） | Analytics/Network系 | Route53, EMR, CloudFront, ELB… |
-| 三元牌 | — | IAM(白)・SNS(發)・WAF(中) |
+| 三元牌 | — | IAM(白)・SNS(發)・API Gateway(中) |
 | 風牌 | JAWS-UGリージョン | 東京・バージニア・カリフォルニア・シンガポール |
 
 ### AWS役満

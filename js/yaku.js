@@ -194,6 +194,11 @@ function judgeYaku(ctx) {
   for (const t of allTiles) if (isJawsTile(t)) doraHan++;
   doraHan += (ctx.dora || 0);
 
+  // AWS特殊役 (Kinesushi/Docomo/セキュリティカン/AWSロボ) を通常役に加える
+  if (ctx.awsYaku && ctx.awsYaku.length) {
+    for (const ay of ctx.awsYaku) yaku.push({ name: ay.name, han: ay.han, isAws: true });
+  }
+
   // 役があるか (ドラ・CDPのみでは和了不可 = PDF「CDPがない場合は0点、役満除く」)
   const hasRealYaku = yaku.length > 0;
 

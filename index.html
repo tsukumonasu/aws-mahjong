@@ -34,13 +34,24 @@
       <li>CDP（構成パターン）が成立するごとに<b>1飜追加</b></li>
       <li>役がない場合は0点（役満は除く）</li>
     </ul>
-    <h3>牌の対応</h3>
+    <h3>牌とAWSサービスの対応（ルールブック準拠）</h3>
+    <table class="cdp-table">
+      <thead><tr><th>数</th><th>萬子(Compute)</th><th>筒子(Storage/DB)</th><th>索子(Analytics/NW)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>EC2</td><td>DynamoDB</td><td>CloudFront</td></tr>
+        <tr><td>2</td><td>EC2</td><td>EBS</td><td>CloudWatch</td></tr>
+        <tr><td>3</td><td>ECS</td><td>Snapshot</td><td>ENI</td></tr>
+        <tr><td>4</td><td>Beanstalk</td><td>S3</td><td>EMR</td></tr>
+        <tr><td>5</td><td>ELB</td><td>ElastiCache</td><td>MachineLearning</td></tr>
+        <tr><td>6</td><td>AMI</td><td>RDS</td><td>CloudFront</td></tr>
+        <tr><td>7</td><td>AutoScaling</td><td>IoT</td><td>QuickSight</td></tr>
+        <tr><td>8</td><td>Lambda</td><td>MobileHub</td><td>Route53</td></tr>
+        <tr><td>9</td><td>Kinesis</td><td>Redshift</td><td>WAF</td></tr>
+      </tbody>
+    </table>
     <ul>
-      <li>🀇 萬子 = Compute系（EC2, Lambda, ECS…）</li>
-      <li>🀙 筒子 = Storage/DB系（S3, RDS, DynamoDB…）</li>
-      <li>🀐 索子 = Analytics/Network系（Route53, EMR…）</li>
-      <li>三元牌 = IAM(白)・SNS(發)・WAF(中)</li>
-      <li>風牌 = JAWS-UGリージョン（東京・バージニア…）</li>
+      <li>三元牌 = IAM(白)・SNS(發)・API Gateway(中)</li>
+      <li>風牌 = JAWS-UGリージョン（東京・バージニア・カリフォルニア・シンガポール）＝<b>ドラ</b></li>
     </ul>
     <h3>AWS役満</h3>
     <ul>
@@ -52,21 +63,31 @@
     <table class="cdp-table">
       <thead><tr><th>CDP名</th><th>必要なAWSサービス（牌）</th></tr></thead>
       <tbody>
-        <tr><td>Snapshot</td><td>S3 + Snapshot</td></tr>
+        <tr><td>Snapshot</td><td>EC2 + EBS + Snapshot</td></tr>
         <tr><td>Stampパターン</td><td>AMI + EC2</td></tr>
-        <tr><td>Web Storage</td><td>S3 + EC2</td></tr>
-        <tr><td>Cache Distribution</td><td>CloudFront + S3-CF</td></tr>
-        <tr><td>Direct Hosting</td><td>Route53 + CloudFront + S3</td></tr>
-        <tr><td>Job Observer</td><td>SNS + AutoScaling + EC2</td></tr>
-        <tr><td>State Sharing</td><td>DynamoDB + ElastiCache</td></tr>
-        <tr><td>Inmemory DB Cache</td><td>ElastiCache + RDS</td></tr>
-        <tr><td>Scheduled Autoscaling</td><td>AutoScaling + Lambda</td></tr>
-        <tr><td>Storage Index</td><td>DynamoDB + S3</td></tr>
-        <tr><td>Multi Load Balancer</td><td>ELB × 2</td></tr>
+        <tr><td>Web Storage</td><td>Route53 + CloudFront + S3 + EC2</td></tr>
+        <tr><td>Cache Distribution</td><td>WAF + EC2 + S3 + CloudFront</td></tr>
+        <tr><td>Direct Hosting</td><td>Route53 + WAF + S3 + CloudFront</td></tr>
+        <tr><td>Job Observer</td><td>EC2 + AutoScaling + SNS</td></tr>
+        <tr><td>Back Net</td><td>ENI + EC2</td></tr>
+        <tr><td>State Sharing</td><td>ELB + EC2 + DynamoDB + ElastiCache</td></tr>
+        <tr><td>Inmemory DB Cache</td><td>EC2 + ElastiCache + RDS</td></tr>
+        <tr><td>Scheduled Autoscaling</td><td>AutoScaling + AMI + EC2</td></tr>
+        <tr><td>Storage Index</td><td>EC2 + S3 + CloudFront + DynamoDB</td></tr>
+        <tr><td>Multi Load Balancer</td><td>ELB × 2 + EC2</td></tr>
+        <tr><td>サムライIoT辻</td><td>Kinesis + Lambda + DynamoDB</td></tr>
+        <tr><td>IoTスターターパック</td><td>IoT + DynamoDB + QuickSight</td></tr>
+        <tr><td>マルチリージョン</td><td>Route53</td></tr>
+        <tr><td>クラウド移行鉄板</td><td>CloudFront + EC2 + RDS</td></tr>
+        <tr><td>ブルーグリーンデプロイ</td><td>Route53 + Beanstalk + RDS</td></tr>
+        <tr><td>ブルーグリーンECS</td><td>Route53 + ECS + RDS</td></tr>
         <tr><td>BIパターン</td><td>Kinesis + Redshift + QuickSight</td></tr>
-        <tr><td>ディープラーニング</td><td>Redshift + MachineLearning</td></tr>
-        <tr><td>サーバーレスAPI</td><td>Lambda + S3</td></tr>
-        <tr><td>マルチリージョン</td><td>Route53 + EC2</td></tr>
+        <tr><td>ディープラーニング</td><td>MachineLearning + Redshift + QuickSight</td></tr>
+        <tr><td>ガチ分析</td><td>EMR + Redshift + MachineLearning</td></tr>
+        <tr><td>クラウドネイティブ</td><td>S3 + CloudFront + Lambda + DynamoDB</td></tr>
+        <tr><td>スケジュールバックアップ</td><td>Lambda + EC2 + RDS + Snapshot</td></tr>
+        <tr><td>監視パターン</td><td>CloudWatch + Lambda</td></tr>
+        <tr><td>サーバーレスAPI</td><td>API Gateway + Lambda</td></tr>
       </tbody>
     </table>
     <h3>ルールブック</h3>

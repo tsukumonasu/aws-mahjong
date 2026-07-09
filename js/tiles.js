@@ -15,21 +15,21 @@ const SUITS = ['m', 'p', 's', 'z'];
 
 // AWS サービス名ラベル (PDF の牌説明に準拠しつつ 1..9 を割り当て)
 const AWS_LABELS = {
-  // 萬子 = Compute
-  m1: 'EC2', m2: 'AutoScaling', m3: 'Lambda', m4: 'Kinesis', m5: 'AMI',
-  m6: 'ECS', m7: 'Beanstalk', m8: 'Batch', m9: 'Fargate',
-  // 筒子 = Storage / DB
-  p1: 'S3', p2: 'EBS', p3: 'DynamoDB', p4: 'RDS', p5: 'ElastiCache',
-  p6: 'Redshift', p7: 'MobileHub', p8: 'IoT', p9: 'Snapshot',
-  // 索子 = Analytics / Network
-  s1: 'S3-CF', s2: 'Route53', s3: 'EMR', s4: 'DirectConnect', s5: 'QuickSight',
-  s6: 'MachineLearning', s7: 'CloudFront', s8: 'VPC', s9: 'ELB',
-  // 風牌 = JAWS-UG リージョン (ドラ)
+  // 萬子 = Compute系 (ルールブック準拠)
+  m1: 'EC2', m2: 'EC2', m3: 'ECS', m4: 'Beanstalk', m5: 'ELB',
+  m6: 'AMI', m7: 'AutoScaling', m8: 'Lambda', m9: 'Kinesis',
+  // 筒子 = Storage / DB系 (ルールブック準拠)
+  p1: 'DynamoDB', p2: 'EBS', p3: 'Snapshot', p4: 'S3', p5: 'ElastiCache',
+  p6: 'RDS', p7: 'IoT', p8: 'MobileHub', p9: 'Redshift',
+  // 索子 = Analytics / Network系 (ルールブック準拠)
+  s1: 'CloudFront', s2: 'CloudWatch', s3: 'ENI', s4: 'EMR', s5: 'MachineLearning',
+  s6: 'CloudFront', s7: 'QuickSight', s8: 'Route53', s9: 'WAF',
+  // 風牌 = JAWS-UG リージョン (ドラ / US-EAST=東, US-WEST=西 等)
   z1: '東京', z2: 'バージニア', z3: 'カリフォルニア', z4: 'シンガポール',
-  // 三元牌 = サンゲンハイ
+  // 三元牌 = サンゲンハイ (白/發/中 = セキュリティ・通知系)
   z5: 'IAM',   // 白
-  z6: 'SNS',   // 發
-  z7: 'WAF',   // 中
+  z6: 'SNS',   // 發 (緑)
+  z7: 'API-GW',// 中
 };
 
 // 表示名(数字/漢字)
