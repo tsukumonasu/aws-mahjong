@@ -150,7 +150,6 @@ body{
 .suit-p .tile-face{color:var(--p);}
 .suit-s .tile-face{color:var(--s);}
 .suit-z .tile-face{color:var(--z);}
-.dora-tile{box-shadow:0 0 0 2px var(--aws-orange),0 2px 6px rgba(0,0,0,.3);}
 .tile-back{
   background:linear-gradient(135deg,var(--aws-navy),var(--aws-navy-2));
   border-color:#1a2532;

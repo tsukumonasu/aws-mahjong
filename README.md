@@ -43,7 +43,6 @@ python3 -m http.server 8000
 | 鳴き | ポン・チー・カンあり／**喰いタン・後付けなし** |
 | 持ち点 | 25,000点持ち・30,000点返し |
 | 終了条件 | 誰かの持ち点が0未満、または18回ツモで流局 |
-| ドラ | **JAWS-UG牌（東南西北）は常時ドラ** |
 | CDP | クラウドデザインパターンが成立するごとに **+1飜** |
 | 役なし | 役がない場合は0点（役満は除く） |
 
@@ -68,7 +67,7 @@ python3 -m http.server 8000
 - **發** ＝ SNS（紫グループ：Cognito / Device Farm / MobileAnalytics / SNS）
 - **中** ＝ API Gateway（金グループ：CloudSearch / SES / SQS / API Gateway）
 
-**風牌（ファンパイ）** ＝ JAWS-UGリージョン（**ドラ**）:
+**風牌（ファンパイ）** ＝ リージョン:
 - 東 ＝ バージニア (US-EAST)
 - 南 ＝ シンガポール (ap-SOUTHeast)
 - 西 ＝ カリフォルニア (US-WEST)

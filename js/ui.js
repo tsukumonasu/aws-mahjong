@@ -23,7 +23,6 @@ class UI {
   tileEl(id, opts = {}) {
     const d = document.createElement('div');
     d.className = `tile ${SUIT_THEME[id[0]].cls}`;
-    if (isJawsTile(id)) d.classList.add('dora-tile');
     const face = document.createElement('div');
     face.className = 'tile-face';
     face.textContent = tileFace(id);
@@ -69,10 +68,6 @@ class UI {
     for (const ind of this.game.doraIndicators) {
       this.el.dora.appendChild(this.tileEl(ind, { small: true }));
     }
-    const jaws = document.createElement('span');
-    jaws.className = 'dora-note';
-    jaws.textContent = '※JAWS-UG牌(東南西北)は常時ドラ';
-    this.el.dora.appendChild(jaws);
   }
 
   renderOpponents() {

@@ -4,7 +4,6 @@
  * PDF ルール:
  *  - 符計算なし。飜数のみで点数決定。
  *  - 東風戦・喰いタン後付けなし。
- *  - JAWS-UG 牌(風牌)はドラとして扱う。
  *  - 点数表 (子ロン/子ツモ/親ロン/親ツモ) は PDF p.3 準拠。
  * ===================================================================== */
 
@@ -45,7 +44,7 @@ function scoreForHan(han) {
  *    roundWind: 'z1',      // 場風(東風戦なので東固定)
  *    isRinshan, isHaitei, isHoutei, isChankan: bool,
  *    isTenho, isChiho: bool,
- *    dora: int,            // ドラ枚数(JAWS-UG牌含む)
+ *    dora: int,            // ドラ枚数(ドラ表示牌から)
  *    cdp: int              // 成立CDP数(1つにつき+1飜)
  *  }
  * 返り値: { yakuman:[...], yaku:[{name,han}], han, isYakuman, score:{...} }
@@ -189,9 +188,8 @@ function judgeYaku(ctx) {
     yaku.push({ name: '混老頭', han: 2 });
   }
 
-  // ---- ドラ (JAWS-UG牌含む) ----
+  // ---- ドラ (ドラ表示牌からのみ) ----
   let doraHan = 0;
-  for (const t of allTiles) if (isJawsTile(t)) doraHan++;
   doraHan += (ctx.dora || 0);
 
   // AWS特殊役 (Kinesushi/Docomo/セキュリティカン/AWSロボ) を通常役に加える

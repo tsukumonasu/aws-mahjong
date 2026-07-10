@@ -8,7 +8,7 @@
  *   風牌:  'z1'(東) 'z2'(南) 'z3'(西) 'z4'(北)  … JAWS-UG リージョン
  *   三元牌:'z5'(白) 'z6'(發) 'z7'(中)          … サンゲンハイ
  *
- * JAWS-UG 牌(風牌)はドラ扱い。
+ * 風牌は東南西北。
  * ===================================================================== */
 
 const SUITS = ['m', 'p', 's', 'z'];
@@ -24,7 +24,7 @@ const AWS_LABELS = {
   // 索子 = Analytics / Network系 (ルールブック準拠)
   s1: 'DirectConnect', s2: 'CloudWatch', s3: 'ENI', s4: 'EMR', s5: 'MachineLearning',
   s6: 'S3', s7: 'QuickSight', s8: 'Route53', s9: 'CloudFront',
-  // 風牌 = JAWS-UG リージョン (ドラ)。東=US-EAST(バージニア) 南=ap-SOUTHeast(シンガポール) 西=US-WEST(カリフォルニア) 北=ap-NORTHeast(東京)
+  // 風牌 = リージョン。東=US-EAST(バージニア) 南=ap-SOUTHeast(シンガポール) 西=US-WEST(カリフォルニア) 北=ap-NORTHeast(東京)
   z1: 'バージニア', z2: 'シンガポール', z3: 'カリフォルニア', z4: '東京',
   // 三元牌 = サンゲンハイ 白=IAM(緑) 發=SNS(紫) 中=API Gateway(金)
   z5: 'IAM',   // 白 (緑グループ: WAF/CloudTrail/Inspector/IAM)
@@ -72,7 +72,7 @@ function tileLabel(id) {
   return AWS_LABELS[id] || '';
 }
 
-// JAWS-UG 牌(=風牌)か? ドラ扱い
+// 風牌(東南西北)か? ※方角判定に使用
 function isJawsTile(id) {
   return id[0] === 'z' && parseTile(id).num <= 4;
 }

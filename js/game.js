@@ -103,7 +103,7 @@ class Game {
   }
 
   currentDoraTiles() {
-    // ドラ = 表示牌の次の牌 + JAWS-UG牌(風牌は常時ドラ)
+    // ドラ = 表示牌の次の牌
     return this.doraIndicators.map(ind => nextDora(ind));
   }
 
@@ -250,7 +250,6 @@ class Game {
     // 簡易AI: 役牌ポンは高確率, それ以外は低確率
     const tile = opp.tile;
     if (isDragon(tile)) return Math.random() < 0.85;
-    if (isJawsTile(tile)) return Math.random() < 0.3;
     return Math.random() < 0.15;
   }
 
@@ -359,9 +358,8 @@ class Game {
     const full = p.fullHand();
     for (const t of okTiles) {
       let score = 0;
-      if (isHonor(t) && full.filter(x => x === t).length === 1 && !isJawsTile(t)) score += 5;
+      if (isHonor(t) && full.filter(x => x === t).length === 1) score += 5;
       if (isTerminal(t)) score += 1;
-      if (isJawsTile(t)) score -= 3;
       score += Math.random() * 0.5;
       if (score > bestScore) { bestScore = score; best = t; }
     }
@@ -386,9 +384,8 @@ class Game {
       // 危険度(相手リーチ)無視の簡易評価
       let score = -sh * 10;
       // 孤立字牌は切りやすく
-      if (isHonor(t) && full.filter(x => x === t).length === 1 && !isJawsTile(t)) score += 5;
+      if (isHonor(t) && full.filter(x => x === t).length === 1) score += 5;
       if (isTerminal(t)) score += 1;
-      if (isJawsTile(t)) score -= 3; // ドラは残す
       if (isDragon(t) && full.filter(x=>x===t).length>=2) score -= 3;
       score += Math.random() * 0.5;
       if (score > bestScore) { bestScore = score; best = t; }
