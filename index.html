@@ -51,7 +51,7 @@
     </table>
     <ul>
       <li>三元牌 = IAM(白)・SNS(發)・API Gateway(中)</li>
-      <li>風牌 = JAWS-UGリージョン（東京・バージニア・カリフォルニア・シンガポール）＝<b>ドラ</b></li>
+      <li>風牌 = JAWS-UGリージョン ＝ <b>ドラ</b><br>東（東京 / US-EAST）・南（バージニア）・西（カリフォルニア / US-WEST）・北（シンガポール）</li>
     </ul>
     <h3>AWS役満</h3>
     <ul>
@@ -59,7 +59,7 @@
       <li>スシロー（索子のみで構成）</li>
     </ul>
     <h3>CDP一覧（成立するごとに +1飜）</h3>
-    <p class="cdp-note">CDPを構成する牌は<b>刻子・カン・対子（雀頭）</b>として揃えた牌のみ有効です（順子のバラ牌は不可）。同じ牌を再利用して複数のCDPは作れません。</p>
+    <p class="cdp-note"><b>CDPの成立条件：</b>下表の各サービス牌を、それぞれ<b>刻子（同じ牌3枚）・カン・対子（雀頭の2枚）</b>のいずれかで手の中に確保していること。<br>・<b>順子（連番）に含まれる牌はCDPに使えません</b>（例：3筒4筒5筒の並びの中の4筒はカウント外）。<br>・各サービスは刻子でも対子でもOK（枚数は問わず、面子/雀頭として1組あれば成立）。<br>・同じ牌を再利用して複数のCDPを同時成立させることはできません（成立ごとに消費）。</p>
     <table class="cdp-table">
       <thead><tr><th>CDP名</th><th>必要なAWSサービス（牌）</th></tr></thead>
       <tbody>
@@ -77,7 +77,7 @@
         <tr><td>Multi Load Balancer</td><td>ELB × 2 + EC2</td></tr>
         <tr><td>サムライIoT辻</td><td>Kinesis + Lambda + DynamoDB</td></tr>
         <tr><td>IoTスターターパック</td><td>IoT + DynamoDB + QuickSight</td></tr>
-        <tr><td>マルチリージョン</td><td>Route53</td></tr>
+        <tr><td>マルチリージョン</td><td>Route53 + 東(US-EAST) + 西(US-WEST)</td></tr>
         <tr><td>クラウド移行鉄板</td><td>CloudFront + EC2 + RDS</td></tr>
         <tr><td>ブルーグリーンデプロイ</td><td>Route53 + Beanstalk + RDS</td></tr>
         <tr><td>ブルーグリーンECS</td><td>Route53 + ECS + RDS</td></tr>

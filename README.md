@@ -55,12 +55,59 @@ python3 -m http.server 8000
 | 筒子（ピンズ） | Storage/DB系 | S3, RDS, DynamoDB, ElastiCache… |
 | 索子（ソーズ） | Analytics/Network系 | Route53, EMR, CloudFront, ELB… |
 | 三元牌 | — | IAM(白)・SNS(發)・API Gateway(中) |
-| 風牌 | JAWS-UGリージョン | 東京・バージニア・カリフォルニア・シンガポール |
+| 風牌 | JAWS-UGリージョン（ドラ） | 東=東京(US-EAST)・南=バージニア・西=カリフォルニア(US-WEST)・北=シンガポール |
 
 ### AWS役満
 
 - **リファレンスWebアーキテクチャ** … Route53 + CloudFront + ELB + EC2 + RDS を揃える
 - **スシロー** … 索子のみで構成する
+
+## 🧩 CDP（クラウドデザインパターン）
+
+CDPが1つ成立するごとに **+1飜**。
+
+**成立条件：**
+- 下表の各サービス牌を、それぞれ **刻子（同じ牌3枚）・カン・対子（雀頭の2枚）** のいずれかで手の中に確保していること。
+- **順子（連番）に含まれる牌はCDPに使えません**（例：3筒4筒5筒の中の4筒はカウント外）。
+- 各サービスは刻子でも対子でもOK（面子/雀頭として1組あれば成立）。
+- 同じ牌を再利用して複数のCDPを同時成立させることはできません（成立ごとに消費）。
+
+| CDP名 | 必要なAWSサービス（牌） |
+|---|---|
+| Snapshot | EC2 + EBS + Snapshot |
+| Stampパターン | AMI + EC2 |
+| Web Storage | Route53 + CloudFront + S3 + EC2 |
+| Cache Distribution | WAF + EC2 + S3 + CloudFront |
+| Direct Hosting | Route53 + WAF + S3 + CloudFront |
+| Job Observer | EC2 + AutoScaling + SNS |
+| Back Net | ENI + EC2 |
+| State Sharing | ELB + EC2 + DynamoDB + ElastiCache |
+| Inmemory DB Cache | EC2 + ElastiCache + RDS |
+| Scheduled Autoscaling | AutoScaling + AMI + EC2 |
+| Storage Index | EC2 + S3 + CloudFront + DynamoDB |
+| Multi Load Balancer | ELB × 2 + EC2 |
+| サムライIoT辻 | Kinesis + Lambda + DynamoDB |
+| IoTスターターパック | IoT + DynamoDB + QuickSight |
+| マルチリージョン | Route53 + 東(US-EAST) + 西(US-WEST) |
+| クラウド移行鉄板 | CloudFront + EC2 + RDS |
+| ブルーグリーンデプロイ | Route53 + Beanstalk + RDS |
+| ブルーグリーンECS | Route53 + ECS + RDS |
+| BIパターン | Kinesis + Redshift + QuickSight |
+| ディープラーニング | MachineLearning + Redshift + QuickSight |
+| ガチ分析 | EMR + Redshift + MachineLearning |
+| クラウドネイティブ | S3 + CloudFront + Lambda + DynamoDB |
+| スケジュールバックアップ | Lambda + EC2 + RDS + Snapshot |
+| 監視パターン | CloudWatch + Lambda |
+| サーバーレスAPI | API Gateway + Lambda |
+
+## 🃏 特殊役
+
+| 特殊役 | 成立条件 | 飜 |
+|---|---|---|
+| Kinesushi | 9萬（Kinesis）のカン | 暗槓2飜／明槓1飜 |
+| Docomo | 9筒（Redshift）のカン | 暗槓2飜／明槓1飜 |
+| セキュリティカン | 三元牌（白/發/中）のカン | 暗槓2飜／明槓1飜 |
+| AWSロボ | 面前で API Gateway + Route53 + S3 + DynamoDB を確保 | 2飜 |
 
 ## 🚀 GitHub Pages で公開する
 

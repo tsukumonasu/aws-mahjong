@@ -208,6 +208,11 @@ body{
 .yakuman-card{border-color:#f1c40f;box-shadow:0 0 40px rgba(241,196,15,.5);}
 .yakuman-card h2{color:#f1c40f;}
 .winner{font-size:18px;margin-bottom:16px;color:#d5dde5;}
+/* 和了手牌表示 */
+.win-hand{margin:6px 0 14px;padding:12px;background:rgba(0,0,0,.25);border-radius:10px;overflow-x:auto;}
+.win-hand-tiles{display:flex;gap:3px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.win-meld{display:flex;gap:2px;padding-left:8px;margin-left:6px;border-left:1px dashed #556;}
+.win-tile{box-shadow:0 0 0 2px #2ecc71,0 0 10px rgba(46,204,113,.7)!important;transform:translateY(-4px);}
 .yaku-list{list-style:none;margin:16px 0;text-align:left;
   max-height:260px;overflow-y:auto;}
 .yaku-list li{

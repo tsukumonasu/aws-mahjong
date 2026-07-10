@@ -316,16 +316,51 @@ class UI {
     }
     const payHtml = payments.map(p =>
       `<div>${p.from===0?'あなた':'CPU'+p.from} → -${p.amount}点</div>`).join('');
+
+    // 和了者の手牌を表示(和了牌をハイライト)
+    const winner = this.game.players[playerIdx];
+    const handHtml = this.winningHandHtml(winner, tile, isTsumo);
+
     this.showOverlay(`
       <div class="result-card ${res.isYakuman?'yakuman-card':''}">
         <h2>${res.isYakuman ? '🀄 役満! 🀄' : '🎉 和了'}</h2>
         <div class="winner">${name} の ${isTsumo ? 'ツモ' : 'ロン'}</div>
+        <div class="win-hand">${handHtml}</div>
         <ul class="yaku-list">${yakuHtml || '<li>役なし(0点)</li>'}</ul>
         <div class="total-score">${res.han}飜 / ${res.score.total}点</div>
         <div class="payments">${payHtml}</div>
         <button class="action-btn next-btn" id="nextBtn">次の局へ ▶</button>
       </div>`);
     document.getElementById('nextBtn').onclick = () => { this.hideOverlay(); this.game.nextHand(); };
+  }
+
+  // 和了手牌のHTML(手牌+副露、和了牌をハイライト)
+  winningHandHtml(player, winTile, isTsumo) {
+    const wrap = document.createElement('div');
+    wrap.className = 'win-hand-tiles';
+
+    // 門前手牌(和了牌を除いてソート表示)
+    const hand = sortHand(player.hand);
+    let winMarked = false;
+    for (const t of hand) {
+      const te = this.tileEl(t, { small: true });
+      // 和了牌を1枚だけハイライト
+      if (!winMarked && t === winTile) {
+        te.classList.add('win-tile');
+        winMarked = true;
+      }
+      wrap.appendChild(te);
+    }
+
+    // 副露(鳴き)を右側に表示
+    for (const m of player.melds) {
+      const meldWrap = document.createElement('div');
+      meldWrap.className = 'win-meld';
+      for (const mt of m.tiles) meldWrap.appendChild(this.tileEl(mt, { small: true }));
+      wrap.appendChild(meldWrap);
+    }
+
+    return wrap.outerHTML;
   }
 
   onRyuukyoku(tenpaiPlayers) {
