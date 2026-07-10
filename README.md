@@ -74,31 +74,31 @@ CDPが1つ成立するごとに **+1飜**。
 
 | CDP名 | 必要なAWSサービス（牌） |
 |---|---|
-| Snapshot | EC2 + EBS + Snapshot |
-| Stampパターン | AMI + EC2 |
-| Web Storage | Route53 + CloudFront + S3 + EC2 |
-| Cache Distribution | WAF + EC2 + S3 + CloudFront |
-| Direct Hosting | Route53 + WAF + S3 + CloudFront |
-| Job Observer | EC2 + AutoScaling + SNS |
-| Back Net | ENI + EC2 |
-| State Sharing | ELB + EC2 + DynamoDB + ElastiCache |
-| Inmemory DB Cache | EC2 + ElastiCache + RDS |
-| Scheduled Autoscaling | AutoScaling + AMI + EC2 |
-| Storage Index | EC2 + S3 + CloudFront + DynamoDB |
-| Multi Load Balancer | ELB × 2 + EC2 |
-| サムライIoT辻 | Kinesis + Lambda + DynamoDB |
-| IoTスターターパック | IoT + DynamoDB + QuickSight |
-| マルチリージョン | Route53 + 東(US-EAST) + 西(US-WEST) |
-| クラウド移行鉄板 | CloudFront + EC2 + RDS |
-| ブルーグリーンデプロイ | Route53 + Beanstalk + RDS |
-| ブルーグリーンECS | Route53 + ECS + RDS |
-| BIパターン | Kinesis + Redshift + QuickSight |
-| ディープラーニング | MachineLearning + Redshift + QuickSight |
-| ガチ分析 | EMR + Redshift + MachineLearning |
-| クラウドネイティブ | S3 + CloudFront + Lambda + DynamoDB |
-| スケジュールバックアップ | Lambda + EC2 + RDS + Snapshot |
-| 監視パターン | CloudWatch + Lambda |
-| サーバーレスAPI | API Gateway + Lambda |
+| Snapshot | EC2(1・2萬) + EBS(2筒) + Snapshot(3筒) |
+| Stampパターン | AMI(6萬) + EC2(1・2萬) |
+| Web Storage | Route53(8索) + CloudFront(1・6索) + S3(4筒) + EC2(1・2萬) |
+| Cache Distribution | WAF(9索) + EC2(1・2萬) + S3(4筒) + CloudFront(1・6索) |
+| Direct Hosting | Route53(8索) + WAF(9索) + S3(4筒) + CloudFront(1・6索) |
+| Job Observer | EC2(1・2萬) + AutoScaling(7萬) + SNS(發) |
+| Back Net | ENI(3索) + EC2(1・2萬) |
+| State Sharing | ELB(5萬) + EC2(1・2萬) + DynamoDB(1筒) + ElastiCache(5筒) |
+| Inmemory DB Cache | EC2(1・2萬) + ElastiCache(5筒) + RDS(6筒) |
+| Scheduled Autoscaling | AutoScaling(7萬) + AMI(6萬) + EC2(1・2萬) |
+| Storage Index | EC2(1・2萬) + S3(4筒) + CloudFront(1・6索) + DynamoDB(1筒) |
+| Multi Load Balancer | ELB(5萬) × 2 + EC2(1・2萬) |
+| サムライIoT辻 | Kinesis(9萬) + Lambda(8萬) + DynamoDB(1筒) |
+| IoTスターターパック | IoT(7筒) + DynamoDB(1筒) + QuickSight(7索) |
+| マルチリージョン | Route53(8索) + 東(US-EAST) + 西(US-WEST) |
+| クラウド移行鉄板 | CloudFront(1・6索) + EC2(1・2萬) + RDS(6筒) |
+| ブルーグリーンデプロイ | Route53(8索) + Beanstalk(4萬) + RDS(6筒) |
+| ブルーグリーンECS | Route53(8索) + ECS(3萬) + RDS(6筒) |
+| BIパターン | Kinesis(9萬) + Redshift(9筒) + QuickSight(7索) |
+| ディープラーニング | MachineLearning(5索) + Redshift(9筒) + QuickSight(7索) |
+| ガチ分析 | EMR(4索) + Redshift(9筒) + MachineLearning(5索) |
+| クラウドネイティブ | S3(4筒) + CloudFront(1・6索) + Lambda(8萬) + DynamoDB(1筒) |
+| スケジュールバックアップ | Lambda(8萬) + EC2(1・2萬) + RDS(6筒) + Snapshot(3筒) |
+| 監視パターン | CloudWatch(2索) + Lambda(8萬) |
+| サーバーレスAPI | API Gateway(中) + Lambda(8萬) |
 
 ## 🃏 特殊役
 

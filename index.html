@@ -63,31 +63,31 @@
     <table class="cdp-table">
       <thead><tr><th>CDP名</th><th>必要なAWSサービス（牌）</th></tr></thead>
       <tbody>
-        <tr><td>Snapshot</td><td>EC2 + EBS + Snapshot</td></tr>
-        <tr><td>Stampパターン</td><td>AMI + EC2</td></tr>
-        <tr><td>Web Storage</td><td>Route53 + CloudFront + S3 + EC2</td></tr>
-        <tr><td>Cache Distribution</td><td>WAF + EC2 + S3 + CloudFront</td></tr>
-        <tr><td>Direct Hosting</td><td>Route53 + WAF + S3 + CloudFront</td></tr>
-        <tr><td>Job Observer</td><td>EC2 + AutoScaling + SNS</td></tr>
-        <tr><td>Back Net</td><td>ENI + EC2</td></tr>
-        <tr><td>State Sharing</td><td>ELB + EC2 + DynamoDB + ElastiCache</td></tr>
-        <tr><td>Inmemory DB Cache</td><td>EC2 + ElastiCache + RDS</td></tr>
-        <tr><td>Scheduled Autoscaling</td><td>AutoScaling + AMI + EC2</td></tr>
-        <tr><td>Storage Index</td><td>EC2 + S3 + CloudFront + DynamoDB</td></tr>
-        <tr><td>Multi Load Balancer</td><td>ELB × 2 + EC2</td></tr>
-        <tr><td>サムライIoT辻</td><td>Kinesis + Lambda + DynamoDB</td></tr>
-        <tr><td>IoTスターターパック</td><td>IoT + DynamoDB + QuickSight</td></tr>
-        <tr><td>マルチリージョン</td><td>Route53 + 東(US-EAST) + 西(US-WEST)</td></tr>
-        <tr><td>クラウド移行鉄板</td><td>CloudFront + EC2 + RDS</td></tr>
-        <tr><td>ブルーグリーンデプロイ</td><td>Route53 + Beanstalk + RDS</td></tr>
-        <tr><td>ブルーグリーンECS</td><td>Route53 + ECS + RDS</td></tr>
-        <tr><td>BIパターン</td><td>Kinesis + Redshift + QuickSight</td></tr>
-        <tr><td>ディープラーニング</td><td>MachineLearning + Redshift + QuickSight</td></tr>
-        <tr><td>ガチ分析</td><td>EMR + Redshift + MachineLearning</td></tr>
-        <tr><td>クラウドネイティブ</td><td>S3 + CloudFront + Lambda + DynamoDB</td></tr>
-        <tr><td>スケジュールバックアップ</td><td>Lambda + EC2 + RDS + Snapshot</td></tr>
-        <tr><td>監視パターン</td><td>CloudWatch + Lambda</td></tr>
-        <tr><td>サーバーレスAPI</td><td>API Gateway + Lambda</td></tr>
+        <tr><td>Snapshot</td><td>EC2(1・2萬) + EBS(2筒) + Snapshot(3筒)</td></tr>
+        <tr><td>Stampパターン</td><td>AMI(6萬) + EC2(1・2萬)</td></tr>
+        <tr><td>Web Storage</td><td>Route53(8索) + CloudFront(1・6索) + S3(4筒) + EC2(1・2萬)</td></tr>
+        <tr><td>Cache Distribution</td><td>WAF(9索) + EC2(1・2萬) + S3(4筒) + CloudFront(1・6索)</td></tr>
+        <tr><td>Direct Hosting</td><td>Route53(8索) + WAF(9索) + S3(4筒) + CloudFront(1・6索)</td></tr>
+        <tr><td>Job Observer</td><td>EC2(1・2萬) + AutoScaling(7萬) + SNS(發)</td></tr>
+        <tr><td>Back Net</td><td>ENI(3索) + EC2(1・2萬)</td></tr>
+        <tr><td>State Sharing</td><td>ELB(5萬) + EC2(1・2萬) + DynamoDB(1筒) + ElastiCache(5筒)</td></tr>
+        <tr><td>Inmemory DB Cache</td><td>EC2(1・2萬) + ElastiCache(5筒) + RDS(6筒)</td></tr>
+        <tr><td>Scheduled Autoscaling</td><td>AutoScaling(7萬) + AMI(6萬) + EC2(1・2萬)</td></tr>
+        <tr><td>Storage Index</td><td>EC2(1・2萬) + S3(4筒) + CloudFront(1・6索) + DynamoDB(1筒)</td></tr>
+        <tr><td>Multi Load Balancer</td><td>ELB(5萬) × 2 + EC2(1・2萬)</td></tr>
+        <tr><td>サムライIoT辻</td><td>Kinesis(9萬) + Lambda(8萬) + DynamoDB(1筒)</td></tr>
+        <tr><td>IoTスターターパック</td><td>IoT(7筒) + DynamoDB(1筒) + QuickSight(7索)</td></tr>
+        <tr><td>マルチリージョン</td><td>Route53(8索) + 東(US-EAST) + 西(US-WEST)</td></tr>
+        <tr><td>クラウド移行鉄板</td><td>CloudFront(1・6索) + EC2(1・2萬) + RDS(6筒)</td></tr>
+        <tr><td>ブルーグリーンデプロイ</td><td>Route53(8索) + Beanstalk(4萬) + RDS(6筒)</td></tr>
+        <tr><td>ブルーグリーンECS</td><td>Route53(8索) + ECS(3萬) + RDS(6筒)</td></tr>
+        <tr><td>BIパターン</td><td>Kinesis(9萬) + Redshift(9筒) + QuickSight(7索)</td></tr>
+        <tr><td>ディープラーニング</td><td>MachineLearning(5索) + Redshift(9筒) + QuickSight(7索)</td></tr>
+        <tr><td>ガチ分析</td><td>EMR(4索) + Redshift(9筒) + MachineLearning(5索)</td></tr>
+        <tr><td>クラウドネイティブ</td><td>S3(4筒) + CloudFront(1・6索) + Lambda(8萬) + DynamoDB(1筒)</td></tr>
+        <tr><td>スケジュールバックアップ</td><td>Lambda(8萬) + EC2(1・2萬) + RDS(6筒) + Snapshot(3筒)</td></tr>
+        <tr><td>監視パターン</td><td>CloudWatch(2索) + Lambda(8萬)</td></tr>
+        <tr><td>サーバーレスAPI</td><td>API Gateway(中) + Lambda(8萬)</td></tr>
       </tbody>
     </table>
     <h3>ルールブック</h3>
