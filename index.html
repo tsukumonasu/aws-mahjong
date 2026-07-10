@@ -38,20 +38,20 @@
     <table class="cdp-table">
       <thead><tr><th>数</th><th>萬子(Compute)</th><th>筒子(Storage/DB)</th><th>索子(Analytics/NW)</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>EC2</td><td>DynamoDB</td><td>CloudFront</td></tr>
-        <tr><td>2</td><td>EC2</td><td>EBS</td><td>CloudWatch</td></tr>
+        <tr><td>1</td><td>EC2</td><td>DynamoDB</td><td>Direct Connect</td></tr>
+        <tr><td>2</td><td>EC2(Instances)</td><td>EBS</td><td>CloudWatch</td></tr>
         <tr><td>3</td><td>ECS</td><td>Snapshot</td><td>ENI</td></tr>
-        <tr><td>4</td><td>Beanstalk</td><td>S3</td><td>EMR</td></tr>
-        <tr><td>5</td><td>ELB</td><td>ElastiCache</td><td>MachineLearning</td></tr>
-        <tr><td>6</td><td>AMI</td><td>RDS</td><td>CloudFront</td></tr>
-        <tr><td>7</td><td>AutoScaling</td><td>IoT</td><td>QuickSight</td></tr>
-        <tr><td>8</td><td>Lambda</td><td>MobileHub</td><td>Route53</td></tr>
-        <tr><td>9</td><td>Kinesis</td><td>Redshift</td><td>WAF</td></tr>
+        <tr><td>4</td><td>Beanstalk</td><td>S3(bucket)</td><td>EMR</td></tr>
+        <tr><td>5</td><td>ELB</td><td>ElastiCache</td><td>Machine Learning</td></tr>
+        <tr><td>6</td><td>AMI</td><td>RDS</td><td>S3</td></tr>
+        <tr><td>7</td><td>Auto Scaling</td><td>AWS IoT</td><td>QuickSight</td></tr>
+        <tr><td>8</td><td>Lambda</td><td>Mobile Hub</td><td>Route53</td></tr>
+        <tr><td>9</td><td>Kinesis</td><td>Redshift</td><td>CloudFront</td></tr>
       </tbody>
     </table>
     <ul>
-      <li>三元牌 = IAM(白)・SNS(發)・API Gateway(中)</li>
-      <li>風牌 = JAWS-UGリージョン ＝ <b>ドラ</b><br>東（東京 / US-EAST）・南（バージニア）・西（カリフォルニア / US-WEST）・北（シンガポール）</li>
+      <li>三元牌（各グループの代表）= <b>白</b>＝IAM（緑：WAF/CloudTrail/Inspector/IAM）・<b>發</b>＝SNS（紫：Cognito/DeviceFarm/MobileAnalytics/SNS）・<b>中</b>＝API Gateway（金：CloudSearch/SES/SQS/APIGateway）</li>
+      <li>風牌 = JAWS-UGリージョン ＝ <b>ドラ</b><br>東＝バージニア(US-EAST)・南＝シンガポール(ap-SOUTHeast)・西＝カリフォルニア(US-WEST)・北＝東京(ap-NORTHeast)</li>
     </ul>
     <h3>AWS役満</h3>
     <ul>
@@ -65,28 +65,28 @@
       <tbody>
         <tr><td>Snapshot</td><td>EC2(1・2萬) + EBS(2筒) + Snapshot(3筒)</td></tr>
         <tr><td>Stampパターン</td><td>AMI(6萬) + EC2(1・2萬)</td></tr>
-        <tr><td>Web Storage</td><td>Route53(8索) + CloudFront(1・6索) + S3(4筒) + EC2(1・2萬)</td></tr>
-        <tr><td>Cache Distribution</td><td>WAF(9索) + EC2(1・2萬) + S3(4筒) + CloudFront(1・6索)</td></tr>
-        <tr><td>Direct Hosting</td><td>Route53(8索) + WAF(9索) + S3(4筒) + CloudFront(1・6索)</td></tr>
-        <tr><td>Job Observer</td><td>EC2(1・2萬) + AutoScaling(7萬) + SNS(發)</td></tr>
+        <tr><td>Web Storage</td><td>Route53(8索) + S3(4筒/6索) × 2 + EC2(1・2萬)</td></tr>
+        <tr><td>Cache Distribution</td><td>CloudFront(9索) + EC2(1・2萬) + S3(4筒/6索) × 2</td></tr>
+        <tr><td>Direct Hosting</td><td>Route53(8索) + CloudFront(9索) + S3(4筒/6索) × 2</td></tr>
+        <tr><td>Job Observer</td><td>EC2(1・2萬) + AutoScaling(7萬) + API Gateway(中)</td></tr>
         <tr><td>Back Net</td><td>ENI(3索) + EC2(1・2萬)</td></tr>
         <tr><td>State Sharing</td><td>ELB(5萬) + EC2(1・2萬) + DynamoDB(1筒) + ElastiCache(5筒)</td></tr>
         <tr><td>Inmemory DB Cache</td><td>EC2(1・2萬) + ElastiCache(5筒) + RDS(6筒)</td></tr>
         <tr><td>Scheduled Autoscaling</td><td>AutoScaling(7萬) + AMI(6萬) + EC2(1・2萬)</td></tr>
-        <tr><td>Storage Index</td><td>EC2(1・2萬) + S3(4筒) + CloudFront(1・6索) + DynamoDB(1筒)</td></tr>
+        <tr><td>Storage Index</td><td>EC2(1・2萬) + S3(4筒/6索) × 2 + DynamoDB(1筒)</td></tr>
         <tr><td>Multi Load Balancer</td><td>ELB(5萬) × 2 + EC2(1・2萬)</td></tr>
         <tr><td>サムライIoT辻</td><td>Kinesis(9萬) + Lambda(8萬) + DynamoDB(1筒)</td></tr>
         <tr><td>IoTスターターパック</td><td>IoT(7筒) + DynamoDB(1筒) + QuickSight(7索)</td></tr>
         <tr><td>マルチリージョン</td><td>Route53(8索) + 東(US-EAST) + 西(US-WEST)</td></tr>
-        <tr><td>クラウド移行鉄板</td><td>CloudFront(1・6索) + EC2(1・2萬) + RDS(6筒)</td></tr>
+        <tr><td>クラウド移行鉄板</td><td>Direct Connect(1索) + EC2(1・2萬) + RDS(6筒)</td></tr>
         <tr><td>ブルーグリーンデプロイ</td><td>Route53(8索) + Beanstalk(4萬) + RDS(6筒)</td></tr>
         <tr><td>ブルーグリーンECS</td><td>Route53(8索) + ECS(3萬) + RDS(6筒)</td></tr>
         <tr><td>BIパターン</td><td>Kinesis(9萬) + Redshift(9筒) + QuickSight(7索)</td></tr>
         <tr><td>ディープラーニング</td><td>MachineLearning(5索) + Redshift(9筒) + QuickSight(7索)</td></tr>
         <tr><td>ガチ分析</td><td>EMR(4索) + Redshift(9筒) + MachineLearning(5索)</td></tr>
-        <tr><td>クラウドネイティブ</td><td>S3(4筒) + CloudFront(1・6索) + Lambda(8萬) + DynamoDB(1筒)</td></tr>
+        <tr><td>クラウドネイティブ</td><td>S3(4筒/6索) × 2 + Lambda(8萬) + DynamoDB(1筒)</td></tr>
         <tr><td>スケジュールバックアップ</td><td>Lambda(8萬) + EC2(1・2萬) + RDS(6筒) + Snapshot(3筒)</td></tr>
-        <tr><td>監視パターン</td><td>CloudWatch(2索) + Lambda(8萬)</td></tr>
+        <tr><td>監視パターン</td><td>IAM(白(緑)) + CloudWatch(2索) + S3(4筒/6索) + Lambda(8萬)</td></tr>
         <tr><td>サーバーレスAPI</td><td>API Gateway(中) + Lambda(8萬)</td></tr>
       </tbody>
     </table>

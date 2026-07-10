@@ -49,13 +49,30 @@ python3 -m http.server 8000
 
 ## 🀇 牌とAWSサービスの対応
 
-| 牌の種類 | AWSカテゴリ | 例 |
-|---|---|---|
-| 萬子（マンズ） | Compute系 | EC2, Lambda, ECS, Kinesis… |
-| 筒子（ピンズ） | Storage/DB系 | S3, RDS, DynamoDB, ElastiCache… |
-| 索子（ソーズ） | Analytics/Network系 | Route53, EMR, CloudFront, ELB… |
-| 三元牌 | — | IAM(白)・SNS(發)・API Gateway(中) |
-| 風牌 | JAWS-UGリージョン（ドラ） | 東=東京(US-EAST)・南=バージニア・西=カリフォルニア(US-WEST)・北=シンガポール |
+全牌の割り当て（ルールブック準拠）:
+
+| 数 | 萬子（Compute） | 筒子（Storage/DB） | 索子（Analytics/NW） |
+|---|---|---|---|
+| 1 | EC2 | DynamoDB | Direct Connect |
+| 2 | EC2 (Instances) | EBS | CloudWatch |
+| 3 | ECS | Snapshot | ENI (Elastic Network Instance) |
+| 4 | Beanstalk | S3 (bucket) | EMR |
+| 5 | ELB | ElastiCache | Machine Learning |
+| 6 | AMI | RDS | S3 |
+| 7 | Auto Scaling | AWS IoT | QuickSight |
+| 8 | Lambda | Mobile Hub | Route53 |
+| 9 | Kinesis | Redshift | CloudFront |
+
+**三元牌（サンゲンハイ）** — 各色グループの代表牌:
+- **白** ＝ IAM（緑グループ：WAF / CloudTrail / Inspector / IAM）
+- **發** ＝ SNS（紫グループ：Cognito / Device Farm / MobileAnalytics / SNS）
+- **中** ＝ API Gateway（金グループ：CloudSearch / SES / SQS / API Gateway）
+
+**風牌（ファンパイ）** ＝ JAWS-UGリージョン（**ドラ**）:
+- 東 ＝ バージニア (US-EAST)
+- 南 ＝ シンガポール (ap-SOUTHeast)
+- 西 ＝ カリフォルニア (US-WEST)
+- 北 ＝ 東京 (ap-NORTHeast)
 
 ### AWS役満
 
@@ -76,28 +93,28 @@ CDPが1つ成立するごとに **+1飜**。
 |---|---|
 | Snapshot | EC2(1・2萬) + EBS(2筒) + Snapshot(3筒) |
 | Stampパターン | AMI(6萬) + EC2(1・2萬) |
-| Web Storage | Route53(8索) + CloudFront(1・6索) + S3(4筒) + EC2(1・2萬) |
-| Cache Distribution | WAF(9索) + EC2(1・2萬) + S3(4筒) + CloudFront(1・6索) |
-| Direct Hosting | Route53(8索) + WAF(9索) + S3(4筒) + CloudFront(1・6索) |
-| Job Observer | EC2(1・2萬) + AutoScaling(7萬) + SNS(發) |
+| Web Storage | Route53(8索) + S3(4筒/6索) × 2 + EC2(1・2萬) |
+| Cache Distribution | CloudFront(9索) + EC2(1・2萬) + S3(4筒/6索) × 2 |
+| Direct Hosting | Route53(8索) + CloudFront(9索) + S3(4筒/6索) × 2 |
+| Job Observer | EC2(1・2萬) + AutoScaling(7萬) + API Gateway(中) |
 | Back Net | ENI(3索) + EC2(1・2萬) |
 | State Sharing | ELB(5萬) + EC2(1・2萬) + DynamoDB(1筒) + ElastiCache(5筒) |
 | Inmemory DB Cache | EC2(1・2萬) + ElastiCache(5筒) + RDS(6筒) |
 | Scheduled Autoscaling | AutoScaling(7萬) + AMI(6萬) + EC2(1・2萬) |
-| Storage Index | EC2(1・2萬) + S3(4筒) + CloudFront(1・6索) + DynamoDB(1筒) |
+| Storage Index | EC2(1・2萬) + S3(4筒/6索) × 2 + DynamoDB(1筒) |
 | Multi Load Balancer | ELB(5萬) × 2 + EC2(1・2萬) |
 | サムライIoT辻 | Kinesis(9萬) + Lambda(8萬) + DynamoDB(1筒) |
 | IoTスターターパック | IoT(7筒) + DynamoDB(1筒) + QuickSight(7索) |
 | マルチリージョン | Route53(8索) + 東(US-EAST) + 西(US-WEST) |
-| クラウド移行鉄板 | CloudFront(1・6索) + EC2(1・2萬) + RDS(6筒) |
+| クラウド移行鉄板 | Direct Connect(1索) + EC2(1・2萬) + RDS(6筒) |
 | ブルーグリーンデプロイ | Route53(8索) + Beanstalk(4萬) + RDS(6筒) |
 | ブルーグリーンECS | Route53(8索) + ECS(3萬) + RDS(6筒) |
 | BIパターン | Kinesis(9萬) + Redshift(9筒) + QuickSight(7索) |
 | ディープラーニング | MachineLearning(5索) + Redshift(9筒) + QuickSight(7索) |
 | ガチ分析 | EMR(4索) + Redshift(9筒) + MachineLearning(5索) |
-| クラウドネイティブ | S3(4筒) + CloudFront(1・6索) + Lambda(8萬) + DynamoDB(1筒) |
+| クラウドネイティブ | S3(4筒/6索) × 2 + Lambda(8萬) + DynamoDB(1筒) |
 | スケジュールバックアップ | Lambda(8萬) + EC2(1・2萬) + RDS(6筒) + Snapshot(3筒) |
-| 監視パターン | CloudWatch(2索) + Lambda(8萬) |
+| 監視パターン | IAM(白(緑)) + CloudWatch(2索) + S3(4筒/6索) + Lambda(8萬) |
 | サーバーレスAPI | API Gateway(中) + Lambda(8萬) |
 
 ## 🃏 特殊役

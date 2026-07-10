@@ -17,33 +17,33 @@
 /* CDP 定義(ルールブック準拠)。need は必要サービス(牌ラベル)の多重集合。
  * 同名を複数要求する場合は枚数分の確保牌が必要。 */
 const CDP_PATTERNS = [
-  // --- 基本CDP ---
-  { name: 'Snapshot',              need: ['EC2', 'EBS', 'Snapshot'] },
-  { name: 'Stampパターン',          need: ['AMI', 'EC2'] },
-  { name: 'Web Storage',           need: ['Route53', 'CloudFront', 'S3', 'EC2'] },
-  { name: 'Cache Distribution',    need: ['WAF', 'EC2', 'S3', 'CloudFront'] },
-  { name: 'Direct Hosting',        need: ['Route53', 'WAF', 'S3', 'CloudFront'] },
-  { name: 'Job Observer',          need: ['EC2', 'AutoScaling', 'SNS'] },
-  { name: 'Back Net',              need: ['ENI', 'EC2'] },
-  { name: 'State Sharing',         need: ['ELB', 'EC2', 'DynamoDB', 'ElastiCache'] },
-  { name: 'Inmemory DB Cache',     need: ['EC2', 'ElastiCache', 'RDS'] },
-  { name: 'Scheduled Autoscaling', need: ['AutoScaling', 'AMI', 'EC2'] },
-  { name: 'Storage Index',         need: ['EC2', 'S3', 'CloudFront', 'DynamoDB'] },
-  { name: 'Multi Load Balancer',   need: ['ELB', 'ELB', 'EC2'] },
+  // --- 基本CDP (牌番号→サービスは画像9〜14準拠) ---
+  { name: 'Snapshot',              need: ['EC2', 'EBS', 'Snapshot'] },                 // 1/2萬 2筒 3筒
+  { name: 'Stampパターン',          need: ['AMI', 'EC2'] },                            // 6萬 1/2萬
+  { name: 'Web Storage',           need: ['Route53', 'S3', 'S3', 'EC2'] },            // 8索 6索 4筒 1/2萬
+  { name: 'Cache Distribution',    need: ['CloudFront', 'EC2', 'S3', 'S3'] },         // 9索 1/2萬 4筒 6索
+  { name: 'Direct Hosting',        need: ['Route53', 'CloudFront', 'S3', 'S3'] },     // 8索 9索 4筒 6索
+  { name: 'Job Observer',          need: ['EC2', 'AutoScaling', 'API-GW'] },          // 1/2萬 7萬 SQS(中)
+  { name: 'Back Net',              need: ['ENI', 'EC2'] },                            // 3索 1/2萬
+  { name: 'State Sharing',         need: ['ELB', 'EC2', 'DynamoDB', 'ElastiCache'] }, // 5萬 1/2萬 1筒 5筒
+  { name: 'Inmemory DB Cache',     need: ['EC2', 'ElastiCache', 'RDS'] },             // 1/2萬 5筒 6筒
+  { name: 'Scheduled Autoscaling', need: ['AutoScaling', 'AMI', 'EC2'] },             // 7萬 6萬 1/2萬
+  { name: 'Storage Index',         need: ['EC2', 'S3', 'S3', 'DynamoDB'] },           // 1/2萬 4筒 6索 1筒
+  { name: 'Multi Load Balancer',   need: ['ELB', 'ELB', 'EC2'] },                     // 5萬 5萬 1/2萬
   // --- 追加CDP ---
-  { name: 'サムライIoT辻',          need: ['Kinesis', 'Lambda', 'DynamoDB'] },
-  { name: 'IoTスターターパック',     need: ['IoT', 'DynamoDB', 'QuickSight'] },
-  { name: 'マルチリージョン',        need: ['Route53', 'wind:東', 'wind:西'] },
-  { name: 'クラウド移行鉄板',        need: ['CloudFront', 'EC2', 'RDS'] },
-  { name: 'ブルーグリーンデプロイ',   need: ['Route53', 'Beanstalk', 'RDS'] },
-  { name: 'ブルーグリーンECS',       need: ['Route53', 'ECS', 'RDS'] },
-  { name: 'BIパターン',             need: ['Kinesis', 'Redshift', 'QuickSight'] },
-  { name: 'ディープラーニング',       need: ['MachineLearning', 'Redshift', 'QuickSight'] },
-  { name: 'ガチ分析',               need: ['EMR', 'Redshift', 'MachineLearning'] },
-  { name: 'クラウドネイティブ',       need: ['S3', 'CloudFront', 'Lambda', 'DynamoDB'] },
-  { name: 'スケジュールバックアップ', need: ['Lambda', 'EC2', 'RDS', 'Snapshot'] },
-  { name: 'BIパターン(監視)',        need: ['CloudWatch', 'Lambda'] },
-  { name: 'サーバーレスAPI',         need: ['API-GW', 'Lambda'] },
+  { name: 'サムライIoT辻',          need: ['Kinesis', 'Lambda', 'DynamoDB'] },          // 9萬 8萬 1筒
+  { name: 'IoTスターターパック',     need: ['IoT', 'DynamoDB', 'QuickSight'] },          // 7筒 1筒 7索
+  { name: 'マルチリージョン',        need: ['Route53', 'wind:東', 'wind:西'] },          // 8索 東 西
+  { name: 'クラウド移行鉄板',        need: ['DirectConnect', 'EC2', 'RDS'] },            // 1索 1/2萬 6筒
+  { name: 'ブルーグリーンデプロイ',   need: ['Route53', 'Beanstalk', 'RDS'] },            // 8索 4萬 6筒
+  { name: 'ブルーグリーンECS',       need: ['Route53', 'ECS', 'RDS'] },                 // 8索 3萬 6筒
+  { name: 'BIパターン',             need: ['Kinesis', 'Redshift', 'QuickSight'] },      // 9萬 9筒 7索
+  { name: 'ディープラーニング',       need: ['MachineLearning', 'Redshift', 'QuickSight'] }, // 5索 9筒 7索
+  { name: 'ガチ分析',               need: ['EMR', 'Redshift', 'MachineLearning'] },     // 4索 9筒 5索
+  { name: 'クラウドネイティブ',       need: ['S3', 'S3', 'Lambda', 'DynamoDB'] },         // 4筒 6索 8萬 1筒
+  { name: 'スケジュールバックアップ', need: ['Lambda', 'EC2', 'RDS', 'Snapshot'] },       // 8萬 1/2萬 6筒 3筒
+  { name: '監視パターン',            need: ['IAM', 'CloudWatch', 'S3', 'Lambda'] },      // 白 2索 6索/4筒 8萬
+  { name: 'サーバーレスAPI',         need: ['API-GW', 'Lambda'] },                      // 中(APIGW) 8萬
 ];
 
 /* AWS役満: リファレンスWebアーキテクチャ

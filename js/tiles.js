@@ -22,14 +22,14 @@ const AWS_LABELS = {
   p1: 'DynamoDB', p2: 'EBS', p3: 'Snapshot', p4: 'S3', p5: 'ElastiCache',
   p6: 'RDS', p7: 'IoT', p8: 'MobileHub', p9: 'Redshift',
   // 索子 = Analytics / Network系 (ルールブック準拠)
-  s1: 'CloudFront', s2: 'CloudWatch', s3: 'ENI', s4: 'EMR', s5: 'MachineLearning',
-  s6: 'CloudFront', s7: 'QuickSight', s8: 'Route53', s9: 'WAF',
-  // 風牌 = JAWS-UG リージョン (ドラ / US-EAST=東, US-WEST=西 等)
-  z1: '東京', z2: 'バージニア', z3: 'カリフォルニア', z4: 'シンガポール',
-  // 三元牌 = サンゲンハイ (白/發/中 = セキュリティ・通知系)
-  z5: 'IAM',   // 白
-  z6: 'SNS',   // 發 (緑)
-  z7: 'API-GW',// 中
+  s1: 'DirectConnect', s2: 'CloudWatch', s3: 'ENI', s4: 'EMR', s5: 'MachineLearning',
+  s6: 'S3', s7: 'QuickSight', s8: 'Route53', s9: 'CloudFront',
+  // 風牌 = JAWS-UG リージョン (ドラ)。東=US-EAST(バージニア) 南=ap-SOUTHeast(シンガポール) 西=US-WEST(カリフォルニア) 北=ap-NORTHeast(東京)
+  z1: 'バージニア', z2: 'シンガポール', z3: 'カリフォルニア', z4: '東京',
+  // 三元牌 = サンゲンハイ 白=IAM(緑) 發=SNS(紫) 中=API Gateway(金)
+  z5: 'IAM',   // 白 (緑グループ: WAF/CloudTrail/Inspector/IAM)
+  z6: 'SNS',   // 發 (紫グループ: Cognito/DeviceFarm/MobileAnalytics/SNS)
+  z7: 'API-GW',// 中 (金グループ: CloudSearch/SES/SQS/APIGateway)
 };
 
 // 表示名(数字/漢字)
