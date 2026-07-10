@@ -33,7 +33,7 @@ const CDP_PATTERNS = [
   // --- 追加CDP ---
   { name: 'サムライIoT辻',          need: ['Kinesis', 'Lambda', 'DynamoDB'] },
   { name: 'IoTスターターパック',     need: ['IoT', 'DynamoDB', 'QuickSight'] },
-  { name: 'マルチリージョン',        need: ['Route53'] },
+  { name: 'マルチリージョン',        need: ['Route53', 'wind:東', 'wind:西'] },
   { name: 'クラウド移行鉄板',        need: ['CloudFront', 'EC2', 'RDS'] },
   { name: 'ブルーグリーンデプロイ',   need: ['Route53', 'Beanstalk', 'RDS'] },
   { name: 'ブルーグリーンECS',       need: ['Route53', 'ECS', 'RDS'] },
@@ -69,7 +69,15 @@ function idsToLabelMultiset(tiles) {
  * 順子(手内の順子・チー副露)の牌は CDP に使えない(除外)。 */
 function securedTileLabels(concealed, melds) {
   const labels = {};
-  const add = (id, n) => { const l = tileLabel(id); if (l) labels[l] = (labels[l] || 0) + n; };
+  const add = (id, n) => {
+    const l = tileLabel(id);
+    if (l) labels[l] = (labels[l] || 0) + n;
+    // 風牌は方角キー(wind:東 等)でも記録し、CDPが方角で参照できるようにする
+    if (isJawsTile(id)) {
+      const wk = 'wind:' + tileFace(id);
+      labels[wk] = (labels[wk] || 0) + n;
+    }
+  };
 
   // 副露: ポン(3)・明カン/暗カン(4)は確保。チー(順子)は除外。
   for (const m of melds) {
