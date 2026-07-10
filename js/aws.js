@@ -64,9 +64,10 @@ function idsToLabelMultiset(tiles) {
   return m;
 }
 
-/* CDP用: 「確保した」サービス牌のラベル枚数を返す。
- * 確保 = 刻子・カン・対子(雀頭) / ポン・カン副露 の構成牌。
- * 順子(手内の順子・チー副露)の牌は CDP に使えない(除外)。 */
+/* CDP用: 手牌+副露のサービス牌ラベル枚数を返す。
+ * 面子の種類は問わない — 順子・刻子・カン・対子・チー副露すべての牌が
+ * CDP 構成に使える。同じ牌を再利用して複数CDPを作れない制約は、
+ * detectAwsYaku 側で成立ごとに消費することで担保する。 */
 function securedTileLabels(concealed, melds) {
   const labels = {};
   const add = (id, n) => {
@@ -79,25 +80,11 @@ function securedTileLabels(concealed, melds) {
     }
   };
 
-  // 副露: ポン(3)・明カン/暗カン(4)は確保。チー(順子)は除外。
+  // 手牌(門前)の全牌
+  for (const id of concealed) add(id, 1);
+  // 副露(ポン・チー・カン)の全牌
   for (const m of melds) {
-    if (m.type === 'pon' || m.type === 'minkan' || m.type === 'ankan') {
-      add(m.tiles[0], m.tiles.length);
-    }
-  }
-
-  // 手牌(門前)の和了分解から、刻子と雀頭のみ確保として集計
-  const win = checkWin(concealed, melds);
-  if (win.special === 'chiitoitsu') {
-    const counts = toCounts(concealed);
-    for (let i = 0; i < 34; i++) if (counts[i] === 2) add(indexToId(i), 2);
-  } else if (win.forms && win.forms.length) {
-    const form = win.forms[0];
-    for (const set of form.sets) {
-      if (set.type === 'kotsu') add(indexToId(set.tiles[0]), 3);
-      // 順子(shuntsu)は CDP 構成に使わない
-    }
-    add(indexToId(form.pair), 2); // 雀頭(対子)
+    for (const id of m.tiles) add(id, 1);
   }
   return labels;
 }
